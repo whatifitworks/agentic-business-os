@@ -40,4 +40,8 @@ Use `daily-planning` for the generic daily planning workflow. Project-specific v
 
 ## Development Rules
 
+Before writing or reviewing code in any project, read [rules/separation-of-concerns.md](rules/separation-of-concerns.md): it is must-obey.
+
+To stop work and continue it later or on another machine, use `park-thread`; pick it up with `continue-parked-thread`.
+
 Preserve unrelated dirty worktree changes. Do not mark work complete unless actual work happened. Keep generated durable material out of `wiki/` until the memory-ingest path or the project owner approves promotion.

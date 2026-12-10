@@ -1,0 +1,28 @@
+manifest_version: 1
+name: clear-parked-thread
+skill: clear-parked-thread
+domain: ops
+namespace: ops
+status: active
+purpose: Take a finished or dropped piece of work off the parked list.
+triggers:
+  - clear parked thread
+  - clear the parked thread
+  - clear-parked-thread
+  - remove from parked
+required_sources:
+  - .agents/skills/ops/clear-parked-thread/SKILL.md
+  - state/parked-threads/
+default_output_policy: note_removed_and_published
+approval_gates:
+  - clear only on the owner's word
+  - never delete an unmerged park branch without the owner's yes
+related_agents:
+  - automation-builder
+outputs:
+  primary:
+    - removed state/parked-threads/<name>.md
+failure_behavior:
+  fail_soft: true
+  notes:
+    - If someone else holds the thread, ask instead of clearing.

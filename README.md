@@ -112,6 +112,9 @@ Public core skills are intentionally generic:
 - `daily-planning`
 - `weekly-review`
 - `create-goal`
+- `park-thread`
+- `continue-parked-thread`
+- `clear-parked-thread`
 - `approval-boundaries`
 - `decision-ledger`
 - `memory-ingest`

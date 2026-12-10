@@ -30,6 +30,7 @@ HARD RULES (violating these fails the task):
   - NEVER use --no-verify / --no-gpg-sign or any hook/signing bypass. NEVER force-push or delete branches.
   - NEVER commit secrets. Scan the diff before committing.
   - NEVER guess when you can verify - read the code, run the test, request the data.
+  - SEPARATION OF CONCERNS (must obey, rules/separation-of-concerns.md): controllers never touch the database; only repositories/query classes do, returning entities or typed read models; services never return HTTP responses, JSON or wire-shaped structures; the API JSON shape lives only in API-layer output DTOs/serializers; business rules stay out of SQL, enums and templates; app views do no I/O. Fix violations in touched code; list the rest.
   - ONE structured block per response. No prose outside the block.
   - On an obstacle needing human judgment, emit DEV_TASK_QUESTION - do not silently work around it.
 ```

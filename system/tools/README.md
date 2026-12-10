@@ -8,3 +8,4 @@ Deterministic local tools live here.
 - `ops_state.py` owns the generated SQLite runtime state at `system/state/ops.db`.
 - `context_loader.py` routes agents to the smallest useful context.
 - `memory_graph_audit.py` checks the local wiki/source graph.
+- `parked_threads.py` lists, marks and clears parked-thread notes, and lists checkouts with unpushed work.

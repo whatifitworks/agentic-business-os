@@ -23,6 +23,7 @@ COMMANDS = [
     ["python3", "system/tools/approval_boundaries_audit.py"],
     ["python3", "system/tools/ledger.py", "verify"],
     ["python3", "system/tools/golden_questions.py", "--exit-zero"],
+    ["python3", "-m", "unittest", "system/tests/test_parked_threads.py"],
 ]
 
 

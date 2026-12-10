@@ -24,3 +24,6 @@
 | `approval-boundaries` | ops | ops |
 | `decision-ledger` | ops | ops |
 | `memory-benchmark` | knowledge | knowledge |
+| `park-thread` | ops | ops |
+| `continue-parked-thread` | ops | ops |
+| `clear-parked-thread` | ops | ops |

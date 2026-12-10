@@ -1,0 +1,28 @@
+manifest_version: 1
+name: continue-parked-thread
+skill: continue-parked-thread
+domain: ops
+namespace: ops
+status: active
+purpose: Pick up parked work from its handoff note, on any machine, and mark who holds it now.
+triggers:
+  - continue the parked thread
+  - continue-parked-thread
+  - pick up parked work
+  - what is parked
+required_sources:
+  - .agents/skills/ops/continue-parked-thread/SKILL.md
+  - state/parked-threads/
+default_output_policy: note_marked_continued_and_work_checked_out
+approval_gates:
+  - ask before continuing work another machine marked continued and did not park again
+  - ask the note's open questions before building
+related_agents:
+  - automation-builder
+outputs:
+  primary:
+    - updated state/parked-threads/<name>.md
+failure_behavior:
+  fail_soft: true
+  notes:
+    - If the next steps need something this machine lacks, do what can be done here and say what cannot.

@@ -1,0 +1,30 @@
+manifest_version: 1
+name: park-thread
+skill: park-thread
+domain: ops
+namespace: ops
+status: active
+purpose: Push a thread's work and write a named handoff note so the work can continue later, on this machine or another.
+triggers:
+  - park this
+  - park this thread
+  - park thread
+  - park-thread
+  - stop for today and continue later
+required_sources:
+  - .agents/skills/ops/park-thread/SKILL.md
+  - state/parked-threads/
+default_output_policy: note_in_state_parked_threads_and_pushed_work
+approval_gates:
+  - never push unfinished work to a default branch; use park/<name>
+  - never commit secrets or local config to make something travel
+related_agents:
+  - automation-builder
+outputs:
+  primary:
+    - state/parked-threads/<name>.md
+    - pushed branches for every repo the thread changed
+failure_behavior:
+  fail_soft: false
+  notes:
+    - The thread is not parked until the note is pushed. If the push fails, say so instead of reporting success.

@@ -133,6 +133,45 @@
         "default_output_policy"
       ],
       "expected_output_policy": "recorded_benchmark_run_with_trend_report"
+    },
+    {
+      "skill": "park-thread",
+      "target_namespace": "ops",
+      "required_manifest_fields": [
+        "name",
+        "domain",
+        "namespace",
+        "triggers",
+        "approval_gates",
+        "default_output_policy"
+      ],
+      "expected_output_policy": "note_in_state_parked_threads_and_pushed_work"
+    },
+    {
+      "skill": "continue-parked-thread",
+      "target_namespace": "ops",
+      "required_manifest_fields": [
+        "name",
+        "domain",
+        "namespace",
+        "triggers",
+        "approval_gates",
+        "default_output_policy"
+      ],
+      "expected_output_policy": "note_marked_continued_and_work_checked_out"
+    },
+    {
+      "skill": "clear-parked-thread",
+      "target_namespace": "ops",
+      "required_manifest_fields": [
+        "name",
+        "domain",
+        "namespace",
+        "triggers",
+        "approval_gates",
+        "default_output_policy"
+      ],
+      "expected_output_policy": "note_removed_and_published"
     }
   ]
 }
